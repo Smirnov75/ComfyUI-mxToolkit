@@ -88,9 +88,12 @@ class MXSlider2D
             this.widgets[5].value = (this.properties.decimalsY > 0)?1:0;
             this.widgets[4].value = (this.properties.decimalsX > 0)?1:0;
             this.widgets[3].value = this.properties.valueY;
-            this.widgets[2].value = Math.floor(this.properties.valueY);
             this.widgets[1].value = this.properties.valueX;
-            this.widgets[0].value = Math.floor(this.properties.valueX);
+
+            const decX = this.properties.decimalsX || 0;
+            const decY = this.properties.decimalsY || 0;
+            this.widgets[0].value = decX===0 ? Math.floor(this.properties.valueX) : this.properties.valueX;
+            this.widgets[2].value = decY===0 ? Math.floor(this.properties.valueY) : this.properties.valueY;
         }
 
         this.node.onDrawForeground = function(ctx)
@@ -235,8 +238,14 @@ class MXSlider2D
             this.intpos.y = vY;
             this.properties.valueX = Math.round(rnX*(this.properties.minX + (this.properties.maxX - this.properties.minX) * this.intpos.x))/rnX;
             this.properties.valueY = Math.round(rnY*(this.properties.minY + (this.properties.maxY - this.properties.minY) * this.intpos.y))/rnY;
+            this.onPropertyChanged("valueX");
+            this.onPropertyChanged("valueY");
             this.updateThisNodeGraph?.();
-            if ( this.properties.valueX !== prevX || this.properties.valueY !== prevY ) this.graph.setisChangedFlag(this.id);
+            this.graph.setisChangedFlag(this.id);
+            this.widgets[0].value = Math.floor(this.properties.valueX);
+            this.widgets[1].value = this.properties.valueX;
+            this.widgets[2].value = Math.floor(this.properties.valueY);
+            this.widgets[3].value = this.properties.valueY;
         }
 
         this.node.onMouseUp = function()
