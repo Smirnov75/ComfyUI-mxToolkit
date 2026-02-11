@@ -88,9 +88,12 @@ class MXSlider2D
             this.widgets[5].value = (this.properties.decimalsY > 0)?1:0;
             this.widgets[4].value = (this.properties.decimalsX > 0)?1:0;
             this.widgets[3].value = this.properties.valueY;
-            this.widgets[2].value = Math.floor(this.properties.valueY);
             this.widgets[1].value = this.properties.valueX;
-            this.widgets[0].value = Math.floor(this.properties.valueX);
+
+            const decX = this.properties.decimalsX || 0;
+            const decY = this.properties.decimalsY || 0;
+            this.widgets[0].value = decX===0 ? Math.floor(this.properties.valueX) : this.properties.valueX;
+            this.widgets[2].value = decY===0 ? Math.floor(this.properties.valueY) : this.properties.valueY;
         }
 
         this.node.onDrawForeground = function(ctx)
